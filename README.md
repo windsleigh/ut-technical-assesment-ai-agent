@@ -151,7 +151,10 @@ security gate** instead of stacking every available scanner:
   the highest-signal single control is scanning that exact artifact for known
   OS and library CVEs *before* it is published. I use `ignore-unfixed: true`
   so the gate blocks on vulnerabilities I can actually act on (a fix exists),
-  which keeps it meaningful rather than noisy.
+  which keeps it meaningful rather than noisy. This gate earned its keep during
+  development: it caught **CVE-2024-47874** (a HIGH-severity DoS in `starlette`,
+  a transitive FastAPI dependency) and blocked the publish until I pinned the
+  patched version — the feedback loop working end to end.
 - **Least-privilege `GITHUB_TOKEN`.** Each workflow declares the minimum
   `permissions` it needs (`contents: read` for CI; `contents: read` +
   `packages: write` for CD). This is free and limits blast radius if a step or

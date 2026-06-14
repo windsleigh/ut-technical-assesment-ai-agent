@@ -13,15 +13,18 @@ license = { text = "MIT" }
 # Runtime dependencies are pinned to exact versions for reproducible,
 # auditable builds. Dependabot (see .github/dependabot.yml) proposes bumps.
 dependencies = [
-    "fastapi==0.115.0",
-    "uvicorn[standard]==0.32.0",
+    "fastapi==0.137.0",
+    # starlette is a transitive dependency of FastAPI; pinned explicitly to keep
+    # it >= 0.40.0, which remediates CVE-2024-47874 (a HIGH the Trivy gate caught).
+    "starlette==1.3.1",
+    "uvicorn[standard]==0.49.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest==8.3.3",
-    "httpx==0.27.2",
-    "ruff==0.6.9",
+    "pytest==9.1.0",
+    "httpx==0.28.1",
+    "ruff==0.15.17",
 ]
 
 [tool.setuptools]
