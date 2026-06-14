@@ -5,7 +5,11 @@ name: CD
 # image is never pushed.
 on:
   push:
-    branches: ["**"]
+    branches:
+      - "**"
+      # Dependabot pushes run with a read-only token and cannot publish to GHCR,
+      # so exclude its branches here; CI still validates those bumps.
+      - "!dependabot/**"
     tags: ["v*.*.*"]
   workflow_dispatch: {}
 

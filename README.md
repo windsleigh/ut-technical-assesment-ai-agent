@@ -122,7 +122,8 @@ Permissions are `contents: read` only, and pip downloads are cached.
 
 ### `cd.yml` — build, **secure**, deploy
 
-Runs on branch pushes, version tags (`v*.*.*`), and manual dispatch:
+Runs on branch pushes (except Dependabot branches, which lack registry-write
+access), version tags (`v*.*.*`), and manual dispatch:
 
 1. **Log in** to GHCR using the short-lived `GITHUB_TOKEN`.
 2. **Derive tags/labels** with `docker/metadata-action` (`latest` is applied
