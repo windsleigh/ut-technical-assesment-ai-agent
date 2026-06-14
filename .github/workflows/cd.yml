@@ -55,7 +55,7 @@ jobs:
       # Build once and load into the local daemon so we can scan the exact
       # artifact before it leaves the runner.
       - name: Build image (load for scanning)
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           load: true
@@ -76,7 +76,7 @@ jobs:
 
       # Re-run the build with push enabled; the layers are cached so this is fast.
       - name: Publish image to GHCR
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: true
