@@ -1,0 +1,15 @@
+# Keep the build context small and avoid leaking local/dev artifacts.
+.git
+.github
+.gitignore
+.dockerignore
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+tests
+*.md
+!README.md
+Dockerfile

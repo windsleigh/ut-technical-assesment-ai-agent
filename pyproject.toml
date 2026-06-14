@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "headers-analyzer"
+version = "0.1.0"
+description = "A small FastAPI service that grades HTTP response headers against security best practices."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+# Runtime dependencies are pinned to exact versions for reproducible,
+# auditable builds. Dependabot (see .github/dependabot.yml) proposes bumps.
+dependencies = [
+    "fastapi==0.115.0",
+    "uvicorn[standard]==0.32.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.3",
+    "httpx==0.27.2",
+    "ruff==0.6.9",
+]
+
+[tool.setuptools]
+packages = ["headers_analyzer"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# A pragmatic, quality-focused rule set: pyflakes, pycodestyle, isort,
+# pyupgrade, flake8-bugbear, comprehensions, and simplify.
+select = ["E", "F", "I", "UP", "B", "C4", "SIM"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
